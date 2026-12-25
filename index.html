@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#071322"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
+<title>THE LAST LIGHT</title>
+<style>
+:root{color-scheme:dark;--cyan:#73e8ff;--gold:#ffcf77;--ink:#071322}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#f5f7fb}canvas{display:block;width:100%;height:100%;touch-action:none}#game{position:fixed;inset:0}.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 34%,rgba(2,8,18,.48) 100%)}.hud{position:absolute;inset:0;pointer-events:none}.topbar{position:absolute;top:24px;left:28px;right:28px;display:flex;align-items:flex-start;justify-content:space-between}.brand{font-size:11px;letter-spacing:.3em;font-weight:800;color:#dcecff}.brand span{color:var(--cyan)}.mission{margin-top:8px;color:#90a9bc;font-size:11px;letter-spacing:.13em;text-transform:uppercase}.counter{border:1px solid #ffffff24;background:#081727aa;backdrop-filter:blur(12px);padding:11px 15px;border-radius:12px;display:flex;gap:14px;align-items:center;font-size:12px}.orb-icon{color:var(--cyan);font-size:17px;text-shadow:0 0 12px #61dfff}.level-label{font-size:10px;letter-spacing:.18em;color:#9eb2c4;text-transform:uppercase}.progress{position:absolute;top:86px;left:28px;width:180px}.progress-track{height:3px;border-radius:5px;background:#ffffff20;margin-top:8px;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#67d9ff,#ffd077);transition:width .4s}.toast{position:absolute;top:23%;left:50%;transform:translate(-50%,-10px);padding:10px 18px;border:1px solid #8ceaff55;background:#071727d9;border-radius:30px;color:#c8f7ff;font-size:12px;letter-spacing:.08em;opacity:0;transition:.3s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}.controls{position:absolute;bottom:25px;left:26px;right:26px;display:flex;justify-content:space-between;align-items:end}.stick-wrap{width:128px;height:128px;position:relative;pointer-events:auto;touch-action:none}.stick-base{position:absolute;inset:0;border-radius:50%;background:#10243894;border:1px solid #c8efff29;box-shadow:inset 0 0 25px #77deff0b}.stick-knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:linear-gradient(145deg,#b3f3ffcf,#4fbada98);border:1px solid #d5faff9c;box-shadow:0 0 24px #68deff31;transform:translate(0,0)}.stick-hint{position:absolute;bottom:-17px;width:100%;text-align:center;color:#8da5b7;font-size:9px;letter-spacing:.2em}.action-area{display:flex;align-items:end;gap:14px;pointer-events:auto}.action-button{width:76px;height:76px;border-radius:50%;background:linear-gradient(145deg,#142c40de,#081624ed);border:1px solid #bcefff55;color:#e9fbff;font-size:10px;font-weight:800;letter-spacing:.13em;box-shadow:0 6px 24px #0007;touch-action:none}.action-button:active{transform:scale(.94);background:#23506a}.action-button.jump{width:88px;height:88px;color:#bdf5ff;border-color:#72e5ff86}.kbd-help{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);font-size:10px;color:#90a7b9;background:#0717278a;padding:8px 12px;border-radius:20px;white-space:nowrap}.modal{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#06111dd9,#0715239c 50%,#06111dbb);pointer-events:auto;transition:opacity .55s,visibility .55s}.modal.hidden{opacity:0;visibility:hidden;pointer-events:none}.modal-card{width:min(480px,calc(100vw - 40px));padding:34px 38px 30px;border:1px solid #b7e9ff35;border-radius:22px;background:linear-gradient(145deg,#102438ed,#091726f2);box-shadow:0 24px 80px #0008;position:relative;overflow:hidden}.modal-card:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#79e5ff,#ffcd77,transparent)}.eyebrow{font-size:10px;color:var(--cyan);letter-spacing:.3em;font-weight:800}.title{font-size:clamp(34px,8vw,54px);line-height:.98;letter-spacing:-.055em;font-weight:850;margin:16px 0 12px}.title span{display:block;color:#ffcf77}.intro{font-size:13px;line-height:1.75;color:#aabfce;max-width:360px}.primary{border:0;border-radius:9px;background:linear-gradient(105deg,#7ce8ff,#b9eff0);color:#082033;font-size:11px;font-weight:900;letter-spacing:.18em;padding:15px 20px;margin-top:21px;min-width:190px;cursor:pointer;box-shadow:0 8px 24px #6cdeff28}.primary:hover{filter:brightness(1.09);transform:translateY(-1px)}.foot{font-size:9px;letter-spacing:.16em;color:#6d8497;margin-top:24px}.end-actions{display:flex;gap:10px}.secondary{border:1px solid #c2eaff44;border-radius:9px;background:#11263a;color:#d7eaff;padding:13px 15px;font-size:10px;font-weight:800;letter-spacing:.12em;cursor:pointer}.sound{position:absolute;right:27px;bottom:29px;pointer-events:auto;width:38px;height:38px;border:1px solid #ffffff27;border-radius:50%;background:#071727b8;color:#c3dfec;font-size:14px}.hide-mobile{display:block}@media(max-width:650px){.topbar{top:17px;left:17px;right:17px}.progress{top:76px;left:17px}.counter{padding:9px 11px}.controls{left:16px;right:16px;bottom:25px}.stick-wrap{width:108px;height:108px}.stick-knob{width:48px;height:48px;margin:-24px}.action-button{width:65px;height:65px}.action-button.jump{width:78px;height:78px}.kbd-help{display:none}.modal-card{padding:29px 25px 24px}.sound{right:18px;bottom:164px}}
+</style>
+</head>
+<body><div id="game"></div><div class="vignette"></div>
+<div class="hud">
+  <div class="topbar"><div><div class="brand">✦ &nbsp;THE LAST <span>LIGHT</span></div><div class="mission" id="mission">A light is waiting beyond the mist</div></div><div class="counter"><span class="orb-icon">✧</span><strong id="orbCount">0 / 3</strong><span style="color:#ffffff30">|</span><span class="level-label" id="levelName">I · THE SHORE</span></div></div>
+  <div class="progress"><div class="level-label">LIGHT RESTORED</div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
+  <div class="toast" id="toast">LIGHT COLLECTED</div>
+  <div class="controls"><div class="stick-wrap" id="stick"><div class="stick-base"></div><div class="stick-knob" id="knob"></div><div class="stick-hint">MOVE</div></div><div class="kbd-help">W A S D / ARROWS &nbsp; MOVE &nbsp; · &nbsp; SPACE &nbsp; JUMP</div><div class="action-area"><button class="action-button" id="restartBtn" aria-label="Restart checkpoint">↺<br>RESTART</button><button class="action-button jump" id="jumpBtn" aria-label="Jump">JUMP<br><span style="font-size:19px">↑</span></button></div></div>
+  <button class="sound" id="soundBtn" aria-label="Toggle sound">♫</button>
+</div>
+<div class="modal" id="modal"><div class="modal-card"><div class="eyebrow" id="modalEyebrow">A JOURNEY THROUGH THE DARK</div><div class="title" id="modalTitle">THE LAST<span>LIGHT</span></div><div class="intro" id="modalText">You wake on a drifting island at the edge of a forgotten world. Gather the scattered light, cross the broken paths, and bring the lighthouse home.</div><div class="end-actions"><button class="primary" id="startBtn">BEGIN YOUR JOURNEY&nbsp; →</button></div><div class="foot" id="modalFoot">5 ISLANDS · 1 LIGHTHOUSE · A WORLD TO SAVE</div></div></div>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+// THE LAST LIGHT — compact, touch-first low-poly adventure.
+const mount=document.querySelector('#game');
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x071322); scene.fog=new THREE.FogExp2(0x071322,.027);
+const camera=new THREE.PerspectiveCamera(52,innerWidth/innerHeight,.1,120);
+const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'low-power'}); renderer.setPixelRatio(Math.min(devicePixelRatio,1.5)); renderer.setSize(innerWidth,innerHeight); renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.18; mount.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xa6d7f0,0x101a2d,2.1));
+const moon=new THREE.DirectionalLight(0xaccfff,2.2); moon.position.set(-5,12,8); scene.add(moon);
+const fill=new THREE.DirectionalLight(0x4b8cb9,.75); fill.position.set(6,5,-10); scene.add(fill);
+const mat=(color,rough=.88,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+const mats={ground:mat(0x25394a),top:mat(0x405463),edge:mat(0x172b3b),edge2:mat(0x203746),stone:mat(0x71818a),dark:mat(0x101e2b),gold:mat(0xffc867,.42),goldDark:mat(0x9c6631),orb:mat(0x75eaff,.27,.15),white:mat(0xd9fbff,.34),leaf:mat(0x315e5c),leaf2:mat(0x48776d)};
+const levels=[
+ {name:'I · THE SHORE',mission:'Find the first fragments of light',platforms:[[0,0,9,8,0],[-.6,-5.1,3.8,3.2,.15],[1,-9.6,3.6,3,.3],[-1,-14,3.5,3,.48],[0,-18.3,8,7,.6]],orbs:[[0,-1.7,.9],[-.6,-5.2,1.05],[1,-9.7,1.2]],start:[0,1.1],goal:[0,-18.3],need:3},
+ {name:'II · THE HOLLOW',mission:'Follow the blue glow through the hollow',platforms:[[0,0,8,7,0],[2,-4.5,3.2,2.8,.2],[-1.3,-8.6,3,2.6,.38],[1.7,-12.6,3,2.5,.58],[-1,-16.3,3.3,2.8,.8],[0,-20.5,8,7,1]],orbs:[[0,-1.3,.9],[2,-4.5,1.1],[-1.3,-8.6,1.3],[1.7,-12.6,1.5]],start:[0,1],goal:[0,-20.4],need:4},
+ {name:'III · THE BROKEN WAY',mission:'Cross the broken way; mind your footing',platforms:[[0,0,8,7,0],[-2,-4.7,2.8,2.4,.28],[1.5,-8.5,2.6,2.3,.5],[-1.5,-12.2,2.6,2.3,.74],[2,-15.8,2.5,2.3,.98],[0,-19.5,3.2,2.8,1.18],[0,-23.6,8,7,1.35]],orbs:[[0,-1.2,.9],[-2,-4.7,1.18],[1.5,-8.5,1.4],[-1.5,-12.2,1.65],[2,-15.8,1.9]],start:[0,1],goal:[0,-23.5],need:5},
+ {name:'IV · THE WIND GARDEN',mission:'The wind garden hides a path in the mist',platforms:[[0,0,8,7,0],[2,-4.5,3,2.5,.32],[-1,-8.2,2.8,2.5,.58],[2,-11.8,2.8,2.4,.84],[-1.6,-15.5,2.5,2.4,1.12],[1.4,-19,2.6,2.4,1.4],[-.5,-22.7,3,2.8,1.65],[0,-27,8,7,1.85]],orbs:[[0,-1.1,.9],[2,-4.5,1.2],[-1,-8.2,1.5],[2,-11.8,1.8],[-1.6,-15.5,2.1],[1.4,-19,2.4]],start:[0,1],goal:[0,-27],need:6},
+ {name:'V · THE LAST LIGHT',mission:'Gather the last light. Restore the beacon.',platforms:[[0,0,8,7,0],[-2,-4.1,2.7,2.3,.35],[1.5,-7.5,2.6,2.2,.68],[-1.7,-10.9,2.4,2.2,1],[1.8,-14.2,2.4,2.2,1.34],[-1.3,-17.5,2.3,2.1,1.68],[1.5,-20.8,2.5,2.2,2],[0,-24.3,3,2.8,2.3],[0,-28.5,9,8,2.55]],orbs:[[0,-1.1,.9],[-2,-4.1,1.25],[1.5,-7.5,1.58],[-1.7,-10.9,1.92],[1.8,-14.2,2.26],[-1.3,-17.5,2.6],[1.5,-20.8,2.92]],start:[0,1],goal:[0,-28.5],need:7}
+];
+let levelIndex=0, collected=0, active=false, complete=false, soundOn=false, toastTimer=0;
+let levelGroup=new THREE.Group();scene.add(levelGroup);
+const player=new THREE.Group();scene.add(player);
+const bodyMat=mat(0xe4c993), cloakMat=mat(0x34506b), bootMat=mat(0x182b3d), skinMat=mat(0xe5b78f);
+const body=new THREE.Mesh(new THREE.CapsuleGeometry(.29,.64,3,6),cloakMat);body.position.y=.79;player.add(body);
+const head=new THREE.Mesh(new THREE.IcosahedronGeometry(.245,1),skinMat);head.position.y=1.42;player.add(head);
+const hood=new THREE.Mesh(new THREE.ConeGeometry(.31,.52,5),mat(0x243b53));hood.position.set(0,1.55,-.03);hood.rotation.x=.1;player.add(hood);
+const scarf=new THREE.Mesh(new THREE.BoxGeometry(.48,.15,.37),mat(0x66cce0));scarf.position.set(0,1.04,.02);player.add(scarf);
+const legL=new THREE.Mesh(new THREE.BoxGeometry(.15,.43,.18),bootMat),legR=legL.clone();legL.position.set(-.15,.22,0);legR.position.set(.15,.22,0);player.add(legL,legR);
+const armL=new THREE.Mesh(new THREE.BoxGeometry(.13,.4,.15),bodyMat),armR=armL.clone();armL.position.set(-.36,.79,0);armR.position.set(.36,.79,0);player.add(armL,armR);
+const shadow=new THREE.Mesh(new THREE.CircleGeometry(.47,12),new THREE.MeshBasicMaterial({color:0x020914,transparent:true,opacity:.45}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.025;player.add(shadow);
+const orbMeshes=[], platformData=[]; let goalMesh,goalGate;
+function clearLevel(){while(levelGroup.children.length){const o=levelGroup.children.pop();if(o.geometry)o.geometry.dispose();}orbMeshes.length=0;platformData.length=0;}
+function addBox(parent,w,h,d,x,y,z,material,bevel=false){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);parent.add(m);return m;}
+function addTree(x,z,y,scale=1){const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.13*scale,.2*scale,.8*scale,5),mats.goldDark);trunk.position.set(x,y+.4*scale,z);levelGroup.add(trunk);const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(.65*scale,0),Math.random()>.5?mats.leaf:mats.leaf2);crown.position.set(x,y+1.05*scale,z);crown.scale.y=1.15;levelGroup.add(crown);}
+function addRock(x,z,y,s){const r=new THREE.Mesh(new THREE.DodecahedronGeometry(s,0),mats.stone);r.position.set(x,y+s*.55,z);r.rotation.set(.2,.6,.35);levelGroup.add(r);}
+function buildLevel(){
+ clearLevel();const L=levels[levelIndex];collected=0;complete=false;document.querySelector('#levelName').textContent=L.name;document.querySelector('#mission').textContent=L.mission;document.querySelector('#orbCount').textContent=`0 / ${L.need}`;document.querySelector('#progressFill').style.width=`${(levelIndex/5)*100}%`;
+ L.platforms.forEach(([x,z,w,d,y],i)=>{const top=y;const thickness=.58;const slab=addBox(levelGroup,w,thickness,d,x,top-thickness/2,z,i===0||i===L.platforms.length-1?mats.top:mats.top);const under=addBox(levelGroup,w+.22,thickness*1.35,d+.22,x,top-thickness*1.15,z,mats.edge);under.position.y=top-thickness*.85;platformData.push({x,z,w,d,top});
+   // angular rock facets under each floating island
+   for(let j=0;j<3;j++){const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.65+((i+j)%3)*.14,0),j%2?mats.edge2:mats.edge);rock.position.set(x+(j-1)*w*.22,top-1.05-j*.28,z+(j%2?d*.2:-d*.22));rock.scale.set(1.3,1,.95);levelGroup.add(rock);}
+   if(i===0){addTree(x-w*.29,z-.7,top,.9);addRock(x+w*.27,z+1,top,.52);}else if(i===L.platforms.length-1){addTree(x-w*.3,z+1.1,top,.8);addRock(x+w*.3,z-.5,top,.58);}else if((i+levelIndex)%2===0){addRock(x+(i%2?.65:-.7),z+.15,top,.32);}
+ });
+ // broken stepping stones are framed by little cyan edge insets, making the route readable
+ L.platforms.slice(1,-1).forEach(([x,z,w,d,y])=>{if(w<3.1){for(const sx of [-1,1]){const edge=new THREE.Mesh(new THREE.BoxGeometry(.055,.045,d*.64),new THREE.MeshBasicMaterial({color:0x55cfea,transparent:true,opacity:.62}));edge.position.set(x+sx*(w/2-.05),y+.025,z);levelGroup.add(edge);}}});
+ L.orbs.forEach(([x,z,y],i)=>{const group=new THREE.Group();const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.25,1),mats.orb);group.add(core);const ring=new THREE.Mesh(new THREE.TorusGeometry(.35,.035,5,12),new THREE.MeshBasicMaterial({color:0x7beaff}));ring.rotation.x=Math.PI/2;group.add(ring);const halo=new THREE.Mesh(new THREE.SphereGeometry(.48,8,6),new THREE.MeshBasicMaterial({color:0x35ccff,transparent:true,opacity:.13,depthWrite:false}));group.add(halo);group.position.set(x,y,z);levelGroup.add(group);orbMeshes.push({group,baseY:y,taken:false});});
+ // Lighthouse at the far island, warm beacon is deliberately unlit until the final orb.
+ const [gx,gz]=L.goal, gy=platformData[platformData.length-1].top;
+ const tower=new THREE.Mesh(new THREE.CylinderGeometry(.65,.94,3.5,7),mat(0xd3c5a6));tower.position.set(gx,gy+1.75,gz-1.25);levelGroup.add(tower);
+ for(let k=0;k<4;k++){const band=new THREE.Mesh(new THREE.CylinderGeometry(.68-k*.045,.72-k*.045,.15,7),k%2?mats.dark:mats.goldDark);band.position.set(gx,gy+.52+k*.8,gz-1.25);levelGroup.add(band);}
+ const roof=new THREE.Mesh(new THREE.ConeGeometry(.91,.8,7),mat(0x22384b));roof.position.set(gx,gy+3.9,gz-1.25);levelGroup.add(roof);
+ const glass=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.5,7),new THREE.MeshBasicMaterial({color:0x173b4c}));glass.position.set(gx,gy+3.1,gz-1.25);levelGroup.add(glass);
+ const beacon=new THREE.Mesh(new THREE.OctahedronGeometry(.42,0),new THREE.MeshBasicMaterial({color:0xffd778}));beacon.position.set(gx,gy+3.1,gz-1.25);levelGroup.add(beacon);goalMesh=new THREE.Group();goalMesh.position.set(gx,gy,gz+1.4);levelGroup.add(goalMesh);
+ const archMat=mat(0x9bb7c1);for(const sx of [-.9,.9]){const pillar=addBox(goalMesh,.22,2.15,.23,sx,1.075,0,archMat);const cap=new THREE.Mesh(new THREE.IcosahedronGeometry(.2,0),mats.gold);cap.position.set(sx,2.22,0);goalMesh.add(cap);}addBox(goalMesh,2,.22,.24,0,2.12,0,archMat);
+ goalGate=new THREE.Mesh(new THREE.PlaneGeometry(1.48,1.82),new THREE.MeshBasicMaterial({color:0x55dfff,transparent:true,opacity:.46,side:THREE.DoubleSide,depthWrite:false}));goalGate.position.set(0,.98,.04);goalMesh.add(goalGate);
+ // two pine silhouettes and floating island flecks anchor the player in a compact world
+ for(let n=0;n<12;n++){const x=(Math.sin(n*12.98+levelIndex)*.5+.5)*38-19,z=-((n*7.31+5)%40)-2;const star=new THREE.Mesh(new THREE.OctahedronGeometry(.035+(n%3)*.014,0),new THREE.MeshBasicMaterial({color:n%3?0x8db8d1:0xffd98b,transparent:true,opacity:.75}));star.position.set(x,2+(n%5)*1.25,z);levelGroup.add(star);}
+ player.position.set(L.start[0],platformData[0].top, L.start[1]);player.rotation.y=0;velocity.set(0,0,0);grounded=true;camera.position.set(player.position.x,player.position.y+7,player.position.z+10);camera.lookAt(player.position.x,player.position.y+1,player.position.z-3);
+}
+const velocity=new THREE.Vector3();let grounded=true,jumpQueued=false,gameTime=0;
+const keys=new Set();
+function showToast(text){const el=document.querySelector('#toast');el.textContent=text;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1750);}
+function openModal(eyebrow,title,text,button,foot){document.querySelector('#modalEyebrow').textContent=eyebrow;document.querySelector('#modalTitle').innerHTML=title;document.querySelector('#modalText').textContent=text;document.querySelector('#startBtn').textContent=button;document.querySelector('#modalFoot').textContent=foot;document.querySelector('#modal').classList.remove('hidden');}
+function startGame(){active=true;document.querySelector('#modal').classList.add('hidden');}
+function restart(){buildLevel();showToast('CHECKPOINT RESTORED');}
+function finishLevel(){if(complete)return;complete=true;active=false;document.querySelector('#progressFill').style.width=`${((levelIndex+1)/5)*100}%`;
+ if(levelIndex<4){openModal('ISLAND RESTORED',`LIGHT <span>RETURNED</span>`,`The lighthouse remembers. The path to ${levels[levelIndex+1].name.split('· ')[1].toLowerCase()} has appeared.`,`CONTINUE&nbsp; →`,`ISLAND ${levelIndex+1} OF 5 · CHECKPOINT SAVED`);}else{openModal('THE DARKNESS HAS LIFTED',`THE WORLD <span>REMEMBERS</span>`,'You carried the last light home. Beyond the lighthouse, the world is waking again.','PLAY AGAIN','FIVE ISLANDS RESTORED · THE LAST LIGHT');}}
+function progressLevel(){if(levelIndex===4){levelIndex=0;buildLevel();}else{levelIndex++;buildLevel();}startGame();}
+function currentPlatform(){let result=null;for(const p of platformData){if(Math.abs(player.position.x-p.x)<=p.w/2-.05&&Math.abs(player.position.z-p.z)<=p.d/2-.05&&Math.abs(player.position.y-p.top)<.13)result=p;}return result;}
+let joystick={x:0,y:0,pointer:null};const stick=document.querySelector('#stick'),knob=document.querySelector('#knob');
+function stickMove(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=r.width*.34,len=Math.hypot(dx,dy),s=len>max?max/len:1;joystick.x=dx*s/max;joystick.y=dy*s/max;knob.style.transform=`translate(${dx*s}px,${dy*s}px)`;}
+stick.addEventListener('pointerdown',e=>{e.preventDefault();joystick.pointer=e.pointerId;stick.setPointerCapture(e.pointerId);stickMove(e);});stick.addEventListener('pointermove',e=>{if(joystick.pointer===e.pointerId)stickMove(e);});
+function releaseStick(e){if(joystick.pointer===e.pointerId){joystick.pointer=null;joystick.x=joystick.y=0;knob.style.transform='translate(0,0)';}}
+stick.addEventListener('pointerup',releaseStick);stick.addEventListener('pointercancel',releaseStick);
+document.querySelector('#jumpBtn').addEventListener('pointerdown',e=>{e.preventDefault();jumpQueued=true;});
+document.querySelector('#restartBtn').addEventListener('click',restart);
+document.querySelector('#startBtn').addEventListener('click',()=>{if(complete&&levelIndex===4){levelIndex=0;buildLevel();}else if(complete){progressLevel();return;}startGame();});
+document.querySelector('#soundBtn').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'♫':'♪';showToast(soundOn?'A QUIET HUM RETURNS':'SOUND MUTED');});
+window.addEventListener('keydown',e=>{keys.add(e.code);if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Space')jumpQueued=true;if(e.code==='KeyR')restart();});window.addEventListener('keyup',e=>keys.delete(e.code));
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));});
+function update(dt){gameTime+=dt;
+ for(const o of orbMeshes)if(!o.taken){o.group.rotation.y+=dt*1.35;o.group.position.y=o.baseY+Math.sin(gameTime*2.4+o.baseY)*.12;}
+ if(goalMesh)goalMesh.rotation.y=Math.sin(gameTime*.8)*.04;
+ if(!active)return;
+ let ix=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0)+joystick.x;
+ let iz=(keys.has('KeyS')||keys.has('ArrowDown')?1:0)-(keys.has('KeyW')||keys.has('ArrowUp')?1:0)+joystick.y;
+ const inputLen=Math.hypot(ix,iz);if(inputLen>1){ix/=inputLen;iz/=inputLen;}
+ const speed=4.5;const desiredX=ix*speed,desiredZ=iz*speed;
+ velocity.x+=(desiredX-velocity.x)*Math.min(1,dt*11);velocity.z+=(desiredZ-velocity.z)*Math.min(1,dt*11);
+ const previousY=player.position.y,oldZ=player.position.z;player.position.x+=velocity.x*dt;player.position.z+=velocity.z*dt;
+ const L=levels[levelIndex],gx=L.goal[0],gateZ=L.goal[1]+1.44;
+ if(collected<L.need&&Math.abs(player.position.x-gx)<.76&&player.position.z<gateZ+.62&&oldZ>=gateZ+.62){player.position.z=gateZ+.62;velocity.z=0;showToast('THE BEACON NEEDS MORE LIGHT');}
+ if(goalGate)goalGate.visible=collected<L.need;
+ // A small step-up tolerance keeps connected ledges comfortable; larger gaps still require a jump.
+ let support=null;for(const p of platformData){const inside=Math.abs(player.position.x-p.x)<=p.w/2-.08&&Math.abs(player.position.z-p.z)<=p.d/2-.08;if(inside&&p.top<=player.position.y+.42&&p.top>=player.position.y-.36)support=!support||p.top>support.top?p:support;}
+ if(jumpQueued&&grounded){velocity.y=7.1;grounded=false;}jumpQueued=false;
+ if(!grounded)velocity.y-=18*dt;
+ player.position.y+=velocity.y*dt;
+ if(!grounded&&velocity.y<=0){for(const p of platformData){const inside=Math.abs(player.position.x-p.x)<=p.w/2-.08&&Math.abs(player.position.z-p.z)<=p.d/2-.08;if(inside&&previousY>=p.top-.04&&player.position.y<=p.top){player.position.y=p.top;velocity.y=0;grounded=true;break;}}}
+ if(grounded&&support&&support.top>player.position.y-.05)player.position.y=support.top;
+ if(grounded&&!support){grounded=false;velocity.y=Math.min(velocity.y,0);}
+ if(player.position.y < -8){restart();return;}
+ if(inputLen>.1){player.rotation.y=Math.atan2(ix,-iz);const gait=Math.sin(gameTime*12)*.28;legL.rotation.x=gait;legR.rotation.x=-gait;armL.rotation.x=-gait*.5;armR.rotation.x=gait*.5;}else{legL.rotation.x*=.8;legR.rotation.x*=.8;armL.rotation.x*=.8;armR.rotation.x*=.8;}
+ orbMeshes.forEach(o=>{if(!o.taken&&player.position.distanceTo(o.group.position)<1.02){o.taken=true;o.group.visible=false;collected++;document.querySelector('#orbCount').textContent=`${collected} / ${levels[levelIndex].need}`;document.querySelector('#progressFill').style.width=`${((levelIndex+collected/levels[levelIndex].need)/5)*100}%`;showToast('LIGHT FRAGMENT GATHERED');}});
+ const gz=L.goal[1]+1.4;if(Math.hypot(player.position.x-gx,player.position.z-gz)<1.35){if(collected>=L.need){finishLevel();}else showToast(`THE BEACON NEEDS ${L.need-collected} MORE LIGHT`);}
+ const target=new THREE.Vector3(player.position.x,player.position.y+1.3,player.position.z);
+ const desiredCamera=new THREE.Vector3(player.position.x+player.position.x*.08,player.position.y+7.5,player.position.z+10.5);
+ camera.position.lerp(desiredCamera,Math.min(1,dt*3.2));camera.lookAt(target.x,target.y,target.z-3.1);
+}
+function animate(){requestAnimationFrame(animate);const dt=Math.min(.04,clock.getDelta());update(dt);renderer.render(scene,camera);}
+const clock=new THREE.Clock();buildLevel();animate();
+</script></body></html>
