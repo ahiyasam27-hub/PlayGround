@@ -74,14 +74,20 @@ function buildLevel(){
  goalGate=new THREE.Mesh(new THREE.PlaneGeometry(1.48,1.82),new THREE.MeshBasicMaterial({color:0x55dfff,transparent:true,opacity:.46,side:THREE.DoubleSide,depthWrite:false}));goalGate.position.set(0,.98,.04);goalMesh.add(goalGate);
  // two pine silhouettes and floating island flecks anchor the player in a compact world
  for(let n=0;n<12;n++){const x=(Math.sin(n*12.98+levelIndex)*.5+.5)*38-19,z=-((n*7.31+5)%40)-2;const star=new THREE.Mesh(new THREE.OctahedronGeometry(.035+(n%3)*.014,0),new THREE.MeshBasicMaterial({color:n%3?0x8db8d1:0xffd98b,transparent:true,opacity:.75}));star.position.set(x,2+(n%5)*1.25,z);levelGroup.add(star);}
- player.position.set(L.start[0],platformData[0].top, L.start[1]);player.rotation.y=0;velocity.set(0,0,0);grounded=true;camera.position.set(player.position.x,player.position.y+7,player.position.z+10);camera.lookAt(player.position.x,player.position.y+1,player.position.z-3);
+ checkpoint={x:L.start[0],y:platformData[0].top,z:L.start[1],platformIndex:0,orbCount:0};
+ player.position.set(checkpoint.x,checkpoint.y,checkpoint.z);player.rotation.y=0;velocity.set(0,0,0);grounded=true;coyoteTime=.12;jumpBuffer=0;landingSquash=0;
+ camera.position.set(player.position.x,player.position.y+7,player.position.z+10);camera.lookAt(player.position.x,player.position.y+1,player.position.z-3);
 }
 const velocity=new THREE.Vector3();let grounded=true,jumpQueued=false,gameTime=0;
+let checkpoint={x:0,y:0,z:0,platformIndex:0,orbCount:0};
+let coyoteTime=0,jumpBuffer=0,landingSquash=0,walkPhase=0,moveBlend=0;
+const pickupEffects=[];let audioContext=null;
 const keys=new Set();
 function showToast(text){const el=document.querySelector('#toast');el.textContent=text;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1750);}
 function openModal(eyebrow,title,text,button,foot){document.querySelector('#modalEyebrow').textContent=eyebrow;document.querySelector('#modalTitle').innerHTML=title;document.querySelector('#modalText').textContent=text;document.querySelector('#startBtn').textContent=button;document.querySelector('#modalFoot').textContent=foot;document.querySelector('#modal').classList.remove('hidden');}
 function startGame(){active=true;document.querySelector('#modal').classList.add('hidden');}
-function restart(){buildLevel();showToast('CHECKPOINT RESTORED');}
+function playCollectSound(){if(!soundOn)return;if(!audioContext)audioContext=new (window.AudioContext||window.webkitAudioContext)();const now=audioContext.currentTime;const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type='sine';osc.frequency.setValueAtTime(520,now);osc.frequency.exponentialRampToValueAtTime(1040,now+.16);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.12,now+.015);gain.gain.exponentialRampToValueAtTime(.0001,now+.28);osc.connect(gain).connect(audioContext.destination);osc.start(now);osc.stop(now+.29);}
+function restart(){const savedOrbCount=checkpoint.orbCount;buildLevel();checkpoint.orbCount=savedOrbCount;collected=savedOrbCount;document.querySelector('#orbCount').textContent=`${collected} / ${levels[levelIndex].need}`;orbMeshes.forEach((o,i)=>{if(i<collected){o.taken=true;o.group.visible=false;}});player.position.set(checkpoint.x,checkpoint.y,checkpoint.z);velocity.set(0,0,0);grounded=true;coyoteTime=.12;jumpBuffer=0;camera.position.set(player.position.x,player.position.y+7,player.position.z+10);showToast('CHECKPOINT RESTORED');}
 function finishLevel(){if(complete)return;complete=true;active=false;document.querySelector('#progressFill').style.width=`${((levelIndex+1)/5)*100}%`;
  if(levelIndex<4){openModal('ISLAND RESTORED',`LIGHT <span>RETURNED</span>`,`The lighthouse remembers. The path to ${levels[levelIndex+1].name.split('· ')[1].toLowerCase()} has appeared.`,`CONTINUE&nbsp; →`,`ISLAND ${levelIndex+1} OF 5 · CHECKPOINT SAVED`);}else{openModal('THE DARKNESS HAS LIFTED',`THE WORLD <span>REMEMBERS</span>`,'You carried the last light home. Beyond the lighthouse, the world is waking again.','PLAY AGAIN','FIVE ISLANDS RESTORED · THE LAST LIGHT');}}
 function progressLevel(){if(levelIndex===4){levelIndex=0;buildLevel();}else{levelIndex++;buildLevel();}startGame();}
@@ -91,40 +97,55 @@ function stickMove(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,
 stick.addEventListener('pointerdown',e=>{e.preventDefault();joystick.pointer=e.pointerId;stick.setPointerCapture(e.pointerId);stickMove(e);});stick.addEventListener('pointermove',e=>{if(joystick.pointer===e.pointerId)stickMove(e);});
 function releaseStick(e){if(joystick.pointer===e.pointerId){joystick.pointer=null;joystick.x=joystick.y=0;knob.style.transform='translate(0,0)';}}
 stick.addEventListener('pointerup',releaseStick);stick.addEventListener('pointercancel',releaseStick);
-document.querySelector('#jumpBtn').addEventListener('pointerdown',e=>{e.preventDefault();jumpQueued=true;});
+document.querySelector('#jumpBtn').addEventListener('pointerdown',e=>{e.preventDefault();jumpQueued=true;jumpBuffer=.12;});
 document.querySelector('#restartBtn').addEventListener('click',restart);
 document.querySelector('#startBtn').addEventListener('click',()=>{if(complete&&levelIndex===4){levelIndex=0;buildLevel();}else if(complete){progressLevel();return;}startGame();});
 document.querySelector('#soundBtn').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'♫':'♪';showToast(soundOn?'A QUIET HUM RETURNS':'SOUND MUTED');});
-window.addEventListener('keydown',e=>{keys.add(e.code);if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Space')jumpQueued=true;if(e.code==='KeyR')restart();});window.addEventListener('keyup',e=>keys.delete(e.code));
+window.addEventListener('keydown',e=>{keys.add(e.code);if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Space'){jumpQueued=true;jumpBuffer=.12;}if(e.code==='KeyR')restart();});window.addEventListener('keyup',e=>keys.delete(e.code));
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));});
 function update(dt){gameTime+=dt;
  for(const o of orbMeshes)if(!o.taken){o.group.rotation.y+=dt*1.35;o.group.position.y=o.baseY+Math.sin(gameTime*2.4+o.baseY)*.12;}
  if(goalMesh)goalMesh.rotation.y=Math.sin(gameTime*.8)*.04;
+ levelGroup.children.forEach((o,i)=>{if(o.geometry&&o.geometry.type==='DodecahedronGeometry'&&i%4===0)o.rotation.y+=dt*.015;});
+ for(let i=pickupEffects.length-1;i>=0;i--){const effect=pickupEffects[i];effect.age+=dt;effect.light.intensity=Math.max(0,2.2*(1-effect.age/.55));effect.group.scale.setScalar(1+effect.age*3);if(effect.age>=.55){levelGroup.remove(effect.light);pickupEffects.splice(i,1);}}
  if(!active)return;
  let ix=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0)+joystick.x;
  let iz=(keys.has('KeyS')||keys.has('ArrowDown')?1:0)-(keys.has('KeyW')||keys.has('ArrowUp')?1:0)+joystick.y;
  const inputLen=Math.hypot(ix,iz);if(inputLen>1){ix/=inputLen;iz/=inputLen;}
- const speed=4.5;const desiredX=ix*speed,desiredZ=iz*speed;
- velocity.x+=(desiredX-velocity.x)*Math.min(1,dt*11);velocity.z+=(desiredZ-velocity.z)*Math.min(1,dt*11);
+ const isRunning=(keys.has('ShiftLeft')||keys.has('ShiftRight'))&&inputLen>.1;
+ const speed=isRunning?6.1:4.5;const desiredX=ix*speed,desiredZ=iz*speed;
+ const acceleration=grounded?13:7.5;
+ velocity.x+=(desiredX-velocity.x)*Math.min(1,dt*acceleration);velocity.z+=(desiredZ-velocity.z)*Math.min(1,dt*acceleration);
  const previousY=player.position.y,oldZ=player.position.z;player.position.x+=velocity.x*dt;player.position.z+=velocity.z*dt;
  const L=levels[levelIndex],gx=L.goal[0],gateZ=L.goal[1]+1.44;
  if(collected<L.need&&Math.abs(player.position.x-gx)<.76&&player.position.z<gateZ+.62&&oldZ>=gateZ+.62){player.position.z=gateZ+.62;velocity.z=0;showToast('THE BEACON NEEDS MORE LIGHT');}
  if(goalGate)goalGate.visible=collected<L.need;
  // A small step-up tolerance keeps connected ledges comfortable; larger gaps still require a jump.
  let support=null;for(const p of platformData){const inside=Math.abs(player.position.x-p.x)<=p.w/2-.08&&Math.abs(player.position.z-p.z)<=p.d/2-.08;if(inside&&p.top<=player.position.y+.42&&p.top>=player.position.y-.36)support=!support||p.top>support.top?p:support;}
- if(jumpQueued&&grounded){velocity.y=7.1;grounded=false;}jumpQueued=false;
- if(!grounded)velocity.y-=18*dt;
+ coyoteTime=grounded?(.12):(coyoteTime-Math.min(dt,.05));jumpBuffer=Math.max(0,jumpBuffer-dt);
+ if(jumpBuffer>0&&coyoteTime>0){velocity.y=7.7;grounded=false;coyoteTime=0;jumpBuffer=0;landingSquash=-.08;}
+ jumpQueued=false;
+ if(!grounded)velocity.y-=20*dt;
  player.position.y+=velocity.y*dt;
- if(!grounded&&velocity.y<=0){for(const p of platformData){const inside=Math.abs(player.position.x-p.x)<=p.w/2-.08&&Math.abs(player.position.z-p.z)<=p.d/2-.08;if(inside&&previousY>=p.top-.04&&player.position.y<=p.top){player.position.y=p.top;velocity.y=0;grounded=true;break;}}}
+ if(!grounded&&velocity.y<=0){for(const p of platformData){const inside=Math.abs(player.position.x-p.x)<=p.w/2-.08&&Math.abs(player.position.z-p.z)<=p.d/2-.08;if(inside&&previousY>=p.top-.04&&player.position.y<=p.top){player.position.y=p.top;if(!grounded&&velocity.y<-.8)landingSquash=.16;velocity.y=0;grounded=true;break;}}}
  if(grounded&&support&&support.top>player.position.y-.05)player.position.y=support.top;
  if(grounded&&!support){grounded=false;velocity.y=Math.min(velocity.y,0);}
  if(player.position.y < -8){restart();return;}
- if(inputLen>.1){player.rotation.y=Math.atan2(ix,-iz);const gait=Math.sin(gameTime*12)*.28;legL.rotation.x=gait;legR.rotation.x=-gait;armL.rotation.x=-gait*.5;armR.rotation.x=gait*.5;}else{legL.rotation.x*=.8;legR.rotation.x*=.8;armL.rotation.x*=.8;armR.rotation.x*=.8;}
- orbMeshes.forEach(o=>{if(!o.taken&&player.position.distanceTo(o.group.position)<1.02){o.taken=true;o.group.visible=false;collected++;document.querySelector('#orbCount').textContent=`${collected} / ${levels[levelIndex].need}`;document.querySelector('#progressFill').style.width=`${((levelIndex+collected/levels[levelIndex].need)/5)*100}%`;showToast('LIGHT FRAGMENT GATHERED');}});
+ const targetYaw=Math.atan2(ix,-iz);moveBlend+=(inputLen-moveBlend)*Math.min(1,dt*10);if(inputLen>.1){let delta=((targetYaw-player.rotation.y+Math.PI)%(Math.PI*2))-Math.PI;player.rotation.y+=delta*Math.min(1,dt*12);}
+ walkPhase+=dt*(grounded?(isRunning?11:7.5):3);
+ landingSquash+=(0-landingSquash)*Math.min(1,dt*9);
+ const gait=Math.sin(walkPhase)*(.12+.20*moveBlend)*(isRunning?1.18:1);const armGait=Math.sin(walkPhase)*.10*moveBlend;
+ legL.rotation.x=grounded?gait:velocity.y>0?.16:-.12;legR.rotation.x=grounded?-gait:velocity.y>0?.16:-.12;
+ armL.rotation.x=grounded?-armGait:.18;armR.rotation.x=grounded?armGait:-.18;
+ body.scale.y=1-landingSquash*.28;body.scale.x=1+landingSquash*.12;body.scale.z=1+landingSquash*.12;
+ const currentPlatform=currentPlatform();if(grounded&&currentPlatform){if(checkpoint.platformIndex<platformData.indexOf(currentPlatform)){checkpoint={x:currentPlatform.x,y:currentPlatform.top,z:currentPlatform.z,platformIndex:platformData.indexOf(currentPlatform),orbCount:collected};showToast('CHECKPOINT ACTIVATED');}}
+ orbMeshes.forEach(o=>{if(!o.taken&&player.position.distanceTo(o.group.position)<1.02){o.taken=true;o.group.visible=false;collected++;document.querySelector('#orbCount').textContent=`${collected} / ${levels[levelIndex].need}`;document.querySelector('#progressFill').style.width=`${((levelIndex+collected/levels[levelIndex].need)/5)*100}%`;checkpoint.orbCount=collected;showToast('LIGHT FRAGMENT GATHERED');playCollectSound();const flash=new THREE.PointLight(0x75eaff,2.2,3.5);flash.position.copy(o.group.position);levelGroup.add(flash);pickupEffects.push({light:flash,group:o.group,age:0});}});
  const gz=L.goal[1]+1.4;if(Math.hypot(player.position.x-gx,player.position.z-gz)<1.35){if(collected>=L.need){finishLevel();}else showToast(`THE BEACON NEEDS ${L.need-collected} MORE LIGHT`);}
  const target=new THREE.Vector3(player.position.x,player.position.y+1.3,player.position.z);
- const desiredCamera=new THREE.Vector3(player.position.x+player.position.x*.08,player.position.y+7.5,player.position.z+10.5);
- camera.position.lerp(desiredCamera,Math.min(1,dt*3.2));camera.lookAt(target.x,target.y,target.z-3.1);
+ const desiredCamera=new THREE.Vector3(player.position.x+player.position.x*.08,player.position.y+7.2,player.position.z+10.5);
+ const cameraBlend=1-Math.exp(-dt*4.8);
+ camera.position.lerp(desiredCamera,cameraBlend);
+ camera.lookAt(target.x,target.y,target.z-3.1);
 }
 function animate(){requestAnimationFrame(animate);const dt=Math.min(.04,clock.getDelta());update(dt);renderer.render(scene,camera);}
 const clock=new THREE.Clock();buildLevel();animate();
